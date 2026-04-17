@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Companies</h3>
+<form method="GET" class="mb-3 d-flex gap-2">
+    <input type="text" name="search" value="{{ search }}" placeholder="Search by name" class="form-control w-25">
+    <button class="btn btn-secondary">Search</button>
+</form>
+
+<table class="table table-bordered table-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Company</th>
+            <th>HR Contact</th>
+            <th>Website</th>
+            <th>Status</th>
+            <th>Blacklisted</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in companies %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.company_name }}</td>
+            <td>{{ c.hr_contact }}</td>
+            <td>{{ c.website }}</td>
+            <td>{{ c.approval_status }}</td>
+            <td>{{ 'Yes' if c.is_blacklisted else 'No' }}</td>
+            <td>
+                {% if c.approval_status == 'Pending' %}
+                    <a href="{{ url_for('approve_company', cid=c.id) }}" class="btn btn-sm btn-success">Approve</a>
+                    <a href="{{ url_for('reject_company', cid=c.id) }}" class="btn btn-sm btn-danger">Reject</a>
+                {% endif %}
+                {% if not c.is_blacklisted %}
+                    <a href="{{ url_for('blacklist_company', uid=c.user_id) }}" class="btn btn-sm btn-warning">Blacklist</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back</a>
+{% endblock %}

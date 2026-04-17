@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>All Applications</h3> 
+<table class="table table-bordered table-sm">  
+    <thead class="table-dark"> 
+        <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>Company</th>
+            <th>Job Title</th>
+            <th>Apply Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in apps %}
+        <tr>
+            <td>{{ a.id }}</td>
+            <td>{{ a.full_name }}</td>
+            <td>{{ a.company_name }}</td>
+            <td>{{ a.job_title }}</td>
+            <td>{{ a.apply_date }}</td>
+            <td>{{ a.status }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back</a>
+{% endblock %}

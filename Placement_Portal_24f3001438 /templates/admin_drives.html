@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Placement Drives</h3>
+<table class="table table-bordered table-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Company</th>
+            <th>Job Title</th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in drives %}
+        <tr>
+            <td>{{ d.id }}</td>
+            <td>{{ d.company_name }}</td>
+            <td>{{ d.job_title }}</td>
+            <td>{{ d.deadline }}</td>
+            <td>{{ d.status }}</td>
+            <td>
+                {% if d.status == 'Pending' %}
+                    <a href="{{ url_for('approve_drive', did=d.id) }}" class="btn btn-sm btn-success">Approve</a>
+                    <a href="{{ url_for('reject_drive', did=d.id) }}" class="btn btn-sm btn-danger">Reject</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Back</a>
+{% endblock %}

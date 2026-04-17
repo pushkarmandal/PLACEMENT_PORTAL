@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Student Dashboard</h3>
+<p>Welcome, <strong>{{ student.full_name }}</strong> &nbsp;|&nbsp; CGPA: {{ student.cgpa }}</p>
+<a href="{{ url_for('student_profile') }}" class="btn btn-sm btn-outline-secondary mb-3">Edit Profile</a>
+
+<h5>Available Placement Drives</h5>
+{% if drives %}
+<table class="table table-bordered table-sm">
+    <thead class="table-secondary">
+        <tr>
+            <th>Company</th>
+            <th>Job Title</th>
+            <th>Eligibility</th>
+            <th>Deadline</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in drives %}
+        <tr>
+            <td>{{ d.company_name }}</td>
+            <td>{{ d.job_title }}</td>
+            <td>{{ d.eligibility }}</td>
+            <td>{{ d.deadline }}</td>
+            <td>
+                {% if d.id in applied_ids %}
+                    <span class="badge bg-secondary">Already Applied</span>
+                {% else %}
+                    <a href="{{ url_for('apply_drive', did=d.id) }}" class="btn btn-sm btn-primary">Apply</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No approved placement drives available right now.</p>
+{% endif %}
+
+<h5 class="mt-4">My Applications</h5>
+{% if my_apps %}
+<table class="table table-bordered table-sm">
+    <thead class="table-secondary">
+        <tr>
+            <th>Company</th>
+            <th>Job Title</th>
+            <th>Apply Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in my_apps %}
+        <tr>
+            <td>{{ a.company_name }}</td>
+            <td>{{ a.job_title }}</td>
+            <td>{{ a.apply_date }}</td>
+            <td>
+                {% if a.status == 'Selected' %}
+                    <span class="badge bg-success">{{ a.status }}</span>
+                {% elif a.status == 'Rejected' %}
+                    <span class="badge bg-danger">{{ a.status }}</span>
+                {% elif a.status == 'Shortlisted' %}
+                    <span class="badge bg-info">{{ a.status }}</span>
+                {% else %}
+                    <span class="badge bg-secondary">{{ a.status }}</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>You haven't applied to any drives yet.</p>
+{% endif %}
+{% endblock %}

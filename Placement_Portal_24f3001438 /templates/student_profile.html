@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>My Profile</h3>
+<form method="POST">
+    <div class="mb-3">
+        <label>Full Name</label>
+        <input type="text" name="full_name" class="form-control" value="{{ student.full_name }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" value="{{ student.email or '' }}">
+    </div>
+    <div class="mb-3">
+        <label>Phone</label>
+        <input type="text" name="phone" class="form-control" value="{{ student.phone or '' }}">
+    </div>
+    <div class="mb-3">
+        <label>CGPA</label>
+        <input type="number" name="cgpa" step="0.01" class="form-control" value="{{ student.cgpa or '' }}">
+    </div>
+    <div class="mb-3">
+        <label>Resume Link (Google Drive or any URL)</label>
+        <input type="text" name="resume" class="form-control" value="{{ student.resume or '' }}">
+    </div>
+    <button class="btn btn-success">Update Profile</button>
+    <a href="{{ url_for('student_dashboard') }}" class="btn btn-secondary ms-2">Cancel</a>
+</form>
+{% endblock %}

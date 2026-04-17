@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Applicants for: {{ drive.job_title }}</h3>
+<p><strong>Deadline:</strong> {{ drive.deadline }} &nbsp;|&nbsp; <strong>Status:</strong> {{ drive.status }}</p>
+
+{% if apps %}
+<table class="table table-bordered table-sm">
+    <thead class="table-secondary">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>CGPA</th>
+            <th>Resume</th>
+            <th>Apply Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in apps %}
+        <tr>
+            <td>{{ a.full_name }}</td>
+            <td>{{ a.email }}</td>
+            <td>{{ a.phone }}</td>
+            <td>{{ a.cgpa }}</td>
+            <td>
+                {% if a.resume %}
+                    <a href="{{ a.resume }}" target="_blank">View</a>
+                {% else %}
+                    N/A
+                {% endif %}
+            </td>
+            <td>{{ a.apply_date }}</td>
+            <td>{{ a.status }}</td>
+            <td>
+                <a href="{{ url_for('update_application', app_id=a.id, status='Shortlisted') }}" class="btn btn-sm btn-info">Shortlist</a>
+                <a href="{{ url_for('update_application', app_id=a.id, status='Selected') }}" class="btn btn-sm btn-success">Select</a>
+                <a href="{{ url_for('update_application', app_id=a.id, status='Rejected') }}" class="btn btn-sm btn-danger">Reject</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No applications yet for this drive.</p>
+{% endif %}
+
+<a href="{{ url_for('company_dashboard') }}" class="btn btn-secondary mt-2">Back</a>
+{% endblock %}

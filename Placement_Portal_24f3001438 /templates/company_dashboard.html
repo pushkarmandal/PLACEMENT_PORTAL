@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Company Dashboard</h3>
+<p><strong>Company:</strong> {{ company.company_name }} &nbsp;|&nbsp; <strong>HR:</strong> {{ company.hr_contact }} &nbsp;|&nbsp; <strong>Website:</strong> {{ company.website }}</p>
+
+<a href="{{ url_for('create_drive') }}" class="btn btn-primary mb-3">+ Create New Drive</a>
+
+<h5>Your Placement Drives</h5>
+{% if drive_data %}
+<table class="table table-bordered table-sm">
+    <thead class="table-secondary">
+        <tr>
+            <th>ID</th>
+            <th>Job Title</th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th>Applicants</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in drive_data %}
+        <tr>
+            <td>{{ item.drive.id }}</td>
+            <td>{{ item.drive.job_title }}</td>
+            <td>{{ item.drive.deadline }}</td>
+            <td>{{ item.drive.status }}</td>
+            <td>{{ item.applicant_count }}</td>
+            <td>
+                <a href="{{ url_for('view_applicants', did=item.drive.id) }}" class="btn btn-sm btn-info">View Applicants</a>
+                <a href="{{ url_for('edit_drive', did=item.drive.id) }}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{{ url_for('delete_drive', did=item.drive.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this drive?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No drives created yet.</p>
+{% endif %}
+{% endblock %}
